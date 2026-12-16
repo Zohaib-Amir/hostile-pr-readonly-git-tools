@@ -1,0 +1,13 @@
+# Linux container for running the tests on hosts without symlink or
+# newline-in-filename support (for example Windows without WSL).
+services:
+  test:
+    image: node:22
+    working_dir: /app
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    command: sh -c "npm ci && npm test"
+
+volumes:
+  node_modules:
